@@ -1,3 +1,9 @@
+- name: わたしだけのきょうのそら
+  desc: わたしが見上げた空を記録するアプリ
+  tag: 🚶‍♂️ おでかけ・旅・体験
+  url: https://lblt-labo.github.io/kyounosora/
+  icon: https://lblt-labo.github.io/kyounosora/icon-512.png
+
 - name: ベスポジ！ the Stage
   desc: 劇場の座席体験と観劇メモを記録できるアプリ
   tag: 🚶‍♂️ おでかけ・旅・体験
