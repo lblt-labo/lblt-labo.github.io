@@ -1,0 +1,113 @@
+/* ==========================================================
+   LB(L)T LABO  style.css
+   色・フォント・余白は :root の値を変えるだけで調整できます
+   ========================================================== */
+:root {
+  /* --- 色 --- */
+  --bg:      #f7f5f0;  /* 背景：漆喰調のオフホワイト */
+  --card:    #fcfbf8;  /* カード面 */
+  --ink:     #2f2e2b;  /* 本文 */
+  --ink-sub: #6f6b63;  /* 補足 */
+  --line:    #ddd8cc;  /* 区切り線・枠 */
+  --accent:  #4a6a63;  /* リンク・強調 */
+  --icon-bg: #e7e3d8;  /* アイコン枠の色（画像未設定時） */
+
+  /* --- フォント（ゴシックのみ） --- */
+  --font: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+
+  /* --- 寸法 --- */
+  --measure: 38rem;                        /* 全体の幅 */
+  --gap-block: clamp(3rem, 8vw, 5rem);     /* セクション間 */
+  --title-size: 1.5rem;                    /* サイト名の大きさ */
+  --icon-size: 56px;                       /* アイコンの大きさ（固定） */
+}
+
+/* 全要素にゴシックを適用（明朝・セリフは使わない） */
+* { box-sizing: border-box; font-family: var(--font); }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 2;
+  letter-spacing: 0.03em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vw, 5.5rem) 1.5rem 3rem;
+}
+
+p { margin: 0 0 1.1em; }
+a { color: var(--accent); }
+ul { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+h1, h2 { margin: 0; font-weight: 700; }
+h1 { font-size: var(--title-size); line-height: 1.4; letter-spacing: 0.06em; }
+h2 { font-size: 1.15rem; line-height: 1.6; margin-bottom: 1rem; }
+
+/* ---------- トップ ---------- */
+.hero { margin-bottom: var(--gap-block); }
+.lead { margin: 1.6rem 0 0; color: var(--ink-sub); }
+
+/* ---------- セクション ---------- */
+.block { margin-bottom: var(--gap-block); }
+
+/* ---------- ピックアップ ---------- */
+.picks { display: grid; margin-top: 1.4rem; }
+.pick a {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.9rem 0.4rem;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.pick:first-child a { border-top: 1px solid var(--line); }
+.pick a:hover .pick-name { color: var(--accent); }
+
+.icon {
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: 22%;
+  background: var(--icon-bg);   /* 画像が読み込めない時の下地 */
+  overflow: hidden;
+}
+.icon img { display: block; width: var(--icon-size); height: var(--icon-size); object-fit: cover; }
+
+.pick-text { display: block; }
+.pick-name { display: block; font-weight: 700; line-height: 1.6; transition: color 0.2s; }
+.pick-desc { display: block; font-size: 0.85rem; color: var(--ink-sub); line-height: 1.7; }
+
+/* ---------- ご相談 ---------- */
+.how { margin-top: 1.4rem; }
+
+/* ---------- リンク ---------- */
+.links li { border-bottom: 1px solid var(--line); }
+.links li:first-child { border-top: 1px solid var(--line); }
+.links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 1.2rem;
+  padding: 0.8rem 0.4rem;
+  text-decoration: none;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.links a:hover { color: var(--accent); }
+.l-name { font-weight: 700; min-width: 6em; }
+.l-note { font-size: 0.85rem; color: var(--ink-sub); }
+
+/* ---------- フッター ---------- */
+.foot { color: var(--ink-sub); font-size: 0.8rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

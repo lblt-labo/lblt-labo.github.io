@@ -1,170 +1,104 @@
----
-layout: default
-title: LB(L)T LABO
-description: AIを活用して制作したWebアプリ（PWA対応）の一覧です。
-image: https://lblt-labo.github.io/ogp-image.png
-twitter:
-  card: summary_large_image
----
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LB(L)T LABO</title>
+<meta name="description" content="毎日のなかにある「いい感じ」に気づくための、小さな試み。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
 
-<style>
-  body {
-    background-color: #0d1117 !important;
-    color: #c9d1d9 !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    margin: 0;
-    padding: 0;
-  }
-  .main-container {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 20px 60px 20px;
-  }
-  /* ヘッダー画像 */
-  .header-banner {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 0 0 16px 16px;
-    margin-bottom: 32px;
-    border: 1px solid #30363d;
-  }
-  .site-intro {
-    text-align: center;
-    margin-bottom: 40px;
-  }
-  .site-intro h1 {
-    font-size: 1.6rem;
-    color: #ffffff;
-    margin: 0 0 8px 0;
-    font-weight: 700;
-  }
-  .app-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 20px;
-  }
-  /* アプリカード */
-  .app-item {
-    position: relative;
-    display: block;
-    aspect-ratio: 1 / 1;
-    border-radius: 22px;
-    overflow: hidden; /* はみ出た画像を枠線でカット */
-    background: #161b22;
-    border: none;
-    text-decoration: none;
-    transition: transform 0.2s ease;
-  }
-  /* アプリ画像（拡大して白枠を画面外へ消す） */
-  .app-item img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    transform: scale(1.45) !important; /* 1.28倍ズームで四隅の白いフチを隠す */
-    display: block;
-  }
-  /* 画像がない場合の文字アイコン（中央揃え） */
-  .no-icon {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #1e293b, #0f172a);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #38bdf8;
-    font-weight: bold;
-    font-size: 1rem;
-    padding: 12px;
-    box-sizing: border-box;
-    text-align: center;
-  }
-  /* マウスオン（ホバー）時のオーバーレイ */
-  .app-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(13, 17, 23, 0.9);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
-    box-sizing: border-box;
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  .app-item:hover {
-    transform: translateY(-4px);
-    border-color: #58a6ff;
-  }
-  .app-item:hover .app-overlay {
-    opacity: 1;
-  }
-  .app-name {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 4px;
-  }
-  .app-desc-short {
-    font-size: 0.65rem;
-    color: #8b949e;
-  }
-
-  /* 免責事項フッター */
-  .site-footer {
-    margin-top: 60px;
-    padding-top: 24px;
-    border-top: 1px solid #30363d;
-    text-align: center;
-    font-size: 0.75rem;
-    color: #8b949e;
-    line-height: 1.6;
-  }
-  .site-footer p {
-    margin: 4px 0;
-  }
-  
-</style>
-
-<div class="main-container">
-  <!-- ヘッダー画像（アップロードした画像名に合わせて変更） -->
-  <img src="./header.png" alt="Header Banner" class="header-banner">
-
-  <div class="site-intro">
+  <!-- ===== トップ ===== -->
+  <header class="hero">
     <h1>LB(L)T LABO</h1>
-    <p>日常をちょっと楽しくするWEBアプリケーション集</p>
-  </div>
+    <p class="lead">毎日のなかにある「いい感じ」に気づくための、小さな試み。<br>ここには、そのヒントがあるかもしれません。</p>
+  </header>
 
-  <div class="app-grid">
-    {% for app in site.data.apps %}
-      <a href="{{ app.url }}" class="app-item" target="_blank" rel="noopener">
-        <!-- iconがある場合だけ<img>を出力、ない場合は.no-iconを出力 -->
-        {% if app.icon and app.icon != "" %}
-          <img src="{{ app.icon }}" alt="{{ app.name }}">
-        {% else %}
-          <div class="no-icon">{{ app.name }}</div>
-        {% endif %}
-        
-        <div class="app-overlay">
-          <div class="app-name">{{ app.name }}</div>
-          <div class="app-desc-short">{{ app.desc }}</div>
-        </div>
-      </a>
-    {% endfor %}
-  </div>
+  <!-- ===== わたしのこと ===== -->
+  <section class="block" id="about">
+    <h2>わたしのこと</h2>
+    <p>日常にある「いい感じ」を見つけ、手もとに置いたり、形にしたりするための小さなWebアプリを作っています。</p>
+    <p>便利さや効率だけでなく、見る・触れる・試すといった手触りや、使う人の感覚になじむ心地よさを大切にしています。身の回りをよく観察すること、そして遊び心を大切に、子どもから大人まで、どんな人でも楽しめるものづくりを心がけています。</p>
+    <p>絵が描けない美大卒／コードが書けない非エンジニアとして、小さな試行錯誤や日常の観察から制作しています。</p>
+  </section>
 
-  <!-- 免責事項フッター -->
-  <footer class="site-footer">
-    <p>【免責事項】</p>
-    <p>当サイトで提供している各アプリケーションは、使用される方の毎日を楽しく、快適にする目的で開発されたWEBアプリケーションです。</p>
-    <p>動作確認には万全を期しておりますが、端末環境やブラウザの仕様変更等に伴うデータ損失やトラブルについて開発者は一切の責任を負いかねます。</p>
-    <p>また、各サービスの仕様は予告なく変更・停止する場合があります。あらかじめご了承ください。</p>
-    <p style="margin-top: 16px; color: #484f58;">&copy; {{ 'now' | date: "%Y" }} LB(L)T LABO All Rights Reserved.</p>
-  </footer>
-  
-</div>
+  <!-- ===== 作ったもの ===== -->
+  <section class="block" id="works">
+    <h2>作ったもの</h2>
+    <p>小さなアプリを、ホーム画面のように並べてあります。気になったものを、そのまま開いてみてください。</p>
+
+    <!--
+      アプリ置き場への導線と、ピックアップ3点（縦並び・横線区切り）。
+      ・アイコン画像：<img src="..."> のURLを書き換え（正方形・512pxなど。表示は56pxに固定）
+      ・アイコンの大きさ：style.css 冒頭の --icon-size
+      ・追加は <li class="pick"> ... </li> をコピー
+    -->
+    <ul class="picks">
+      <!-- ポータルへの導線（ほかの行と同じスタイル） -->
+      <li class="pick">
+        <a href="https://lblt-labo.github.io/lbltlabo-portal/">
+          <span class="icon"><img src="https://raw.githubusercontent.com/lblt-labo/lbltlabo-portal/main/icon-512.png" width="56" height="56" alt="" loading="lazy"></span>
+          <span class="pick-text">
+            <span class="pick-name">LB(L)T LABO PORTAL</span>
+            <span class="pick-desc">LB(L)T LABOのアプリが網羅されたポータルアプリ</span>
+          </span>
+        </a>
+      </li>
+      <li class="pick">
+        <a href="https://lblt-labo.github.io/katairo/">
+          <span class="icon"><img src="https://raw.githubusercontent.com/lblt-labo/katairo/main/icon-512.png" width="56" height="56" alt="" loading="lazy"></span>
+          <span class="pick-text">
+            <span class="pick-name">かたちあつめ いろあつめ</span>
+            <span class="pick-desc">まちのなかをよくみるアプリ</span>
+          </span>
+        </a>
+      </li>
+      <li class="pick">
+        <a href="https://lblt-labo.github.io/moshimo1mon/">
+          <span class="icon"><img src="https://raw.githubusercontent.com/lblt-labo/moshimo1mon/main/icon-512.png" width="56" height="56" alt="" loading="lazy"></span>
+          <span class="pick-text">
+            <span class="pick-name">もしもいちもん</span>
+            <span class="pick-desc">1日1問で完成するエンディングノート</span>
+          </span>
+        </a>
+      </li>
+      <li class="pick">
+        <a href="https://lblt-labo.github.io/iroharo/">
+          <span class="icon"><img src="https://raw.githubusercontent.com/lblt-labo/iroharo/main/icon-512.png" width="56" height="56" alt="" loading="lazy"></span>
+          <span class="pick-text">
+            <span class="pick-name">いろはろ</span>
+            <span class="pick-desc">「今日の色」を重ねるアプリ</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== できること・ご相談 ===== -->
+  <section class="block" id="consult">
+    <h2>できること・ご相談</h2>
+    <p>公開中のWebアプリをベースにした文言・色などのアレンジや、小さなツール・企画の相談をお受けしています。</p>
+    <p>学校や地域の場でのワークショップ・体験づくりの相談や、ちょっとしたアイデアの壁打ちなども大丈夫です。「こんなことを試してみたい」「一緒に考えてみたい」といった段階でも、お気軽にご連絡ください。</p>
+    <p class="how">連絡は、<a href="https://x.com/lblt_labo">XのDM</a>、または<a href="https://note.com/lblt_labo">noteのお問い合わせ</a>からどうぞ。</p>
+  </section>
+
+  <!-- ===== リンク ===== -->
+  <section class="block" id="links">
+    <h2>リンク</h2>
+    <ul class="links">
+      <li><a href="https://github.com/lblt-labo"><span class="l-name">GitHub</span><span class="l-note">作ったものの置き場</span></a></li>
+      <li><a href="https://x.com/lblt_labo"><span class="l-name">X</span><span class="l-note">各種お知らせ・DM</span></a></li>
+      <li><a href="https://note.com/lblt_labo"><span class="l-name">note</span><span class="l-note">開発ノート・お問い合わせ</span></a></li>
+      <li><a href="https://aimanavo.com/c/lblt_labo"><span class="l-name">AimanaVo</span><span class="l-note">エッセイ</span></a></li>
+    </ul>
+  </section>
+
+  <footer class="foot"><small>© 2026 LB(L)T LABO</small></footer>
+</main>
+</body>
+</html>
