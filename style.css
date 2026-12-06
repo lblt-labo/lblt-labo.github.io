@@ -9,6 +9,8 @@
   --ink:     #2f2e2b;  /* 本文 */
   --ink-sub: #6f6b63;  /* 補足 */
   --line:    #ddd8cc;  /* 区切り線・枠 */
+  --lead:    #46443f;  /* リード文の文字色 */
+  --lead-mark: rgba(74, 106, 99, 0.22);  /* 「いい感じ」の下線色 */
   --accent:  #4a6a63;  /* リンク・強調 */
   --icon-bg: #e7e3d8;  /* アイコン枠の色（画像未設定時） */
 
@@ -54,7 +56,19 @@ h2 { font-size: 1.15rem; line-height: 1.6; margin-bottom: 1rem; }
 
 /* ---------- トップ ---------- */
 .hero { margin-bottom: var(--gap-block); }
-.lead { margin: 1.6rem 0 0; color: var(--ink-sub); }
+/* トップのリード文 */
+.lead {
+  margin: 1.6rem 0 0;
+  color: var(--lead);        /* 本文より少し柔らかいが、背景に埋もれない濃さ */
+  font-weight: 500;
+  line-height: 2.1;          /* 1行目と2行目の間隔 */
+}
+.lead-key {                  /* 「いい感じ」だけをさりげなく強調 */
+  font-style: normal;
+  font-weight: 700;
+  color: var(--accent);
+  background: linear-gradient(transparent 72%, var(--lead-mark) 72%);
+}
 
 /* ---------- セクション ---------- */
 .block { margin-bottom: var(--gap-block); }
